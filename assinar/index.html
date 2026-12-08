@@ -328,6 +328,50 @@
   .ck-sucesso h3{font-size:23px;color:var(--olive-dark);margin-bottom:10px;}
   .ck-sucesso p{color:var(--coffee);font-size:15.5px;line-height:1.6;margin-bottom:10px;}
   .ck-sucesso .ck-email{font-weight:800;color:var(--olive-dark);}
+  .ck-contagem{font-weight:700;color:var(--olive-deep);font-size:15px;}
+
+  /* Igreja (oferta de 10%): mesmo comportamento do seletor do app */
+  .ck-igreja{
+    background:var(--paper);border:1px solid #EFE3C8;border-radius:14px;
+    padding:16px 18px;margin-bottom:18px;
+  }
+  .ck-igreja-titulo{font-size:16.5px;color:var(--brown);font-weight:800;}
+  .ck-igreja-oferta{font-size:13.5px;color:var(--coffee);margin-top:2px;}
+  .ck-lista-ig{margin-top:8px;border:1px solid rgba(111,118,98,.25);border-radius:12px;overflow:hidden;}
+  .ck-lista-ig button{
+    display:block;width:100%;text-align:left;background:var(--cream);
+    border:none;border-bottom:1px solid rgba(111,118,98,.12);
+    padding:13px 15px;font-size:15px;font-weight:600;color:var(--brown);
+    font-family:inherit;cursor:pointer;
+  }
+  .ck-lista-ig button:last-child{border-bottom:none;}
+  .ck-ig-sel{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:rgba(111,118,98,.12);border:1px solid rgba(111,118,98,.35);
+    border-radius:12px;padding:13px 15px;margin-top:10px;
+  }
+  .ck-ig-sel span{font-size:15px;font-weight:700;color:var(--brown);}
+  .ck-ig-sel button{
+    background:none;border:none;color:var(--olive-deep);font-weight:700;
+    font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit;flex-shrink:0;
+  }
+  .ck-link{
+    display:inline-block;margin-top:10px;background:none;border:none;padding:0;
+    color:var(--olive-deep);font-weight:700;font-size:14px;
+    text-decoration:underline;cursor:pointer;font-family:inherit;
+  }
+  .ck-cadastro{
+    margin-top:10px;background:var(--cream);border:1px solid rgba(111,118,98,.25);
+    border-radius:12px;padding:16px;
+  }
+  .ck-cadastro-titulo{font-size:15px;font-weight:700;color:var(--brown);}
+  .ck-uf-grade{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+  .ck-uf-chip{
+    padding:6px 10px;border-radius:999px;border:1px solid rgba(111,118,98,.4);
+    background:var(--paper);font-size:13px;font-weight:600;color:var(--brown);
+    cursor:pointer;font-family:inherit;
+  }
+  .ck-uf-chip.on{background:var(--olive);border-color:var(--olive);color:#FFF8EA;}
   .ck-aviso{
     background:var(--champagne);border-radius:14px;padding:18px;margin-top:6px;text-align:center;
   }
@@ -531,6 +575,40 @@
 
       <!-- Etapa 2: pagamento -->
       <div id="ck-pagamento" hidden>
+        <!-- Sua igreja (opcional): oferta de 10%, com o mesmo
+             comportamento do seletor do aplicativo (busca na base de
+             igrejas do Brasil, cadastro rápido se não estiver na
+             lista e a escolha gravada no perfil antes do pagamento).
+             É opcional e nunca trava a compra. -->
+        <div class="ck-igreja" id="ck-igreja">
+          <p class="ck-igreja-titulo">Sua igreja (opcional)</p>
+          <p class="ck-igreja-oferta">⛪ 10% da sua assinatura retorna para a sua igreja como oferta.</p>
+          <div id="ck-ig-busca">
+            <label class="ck-rotulo" for="ck-ig-nome">Nome da igreja</label>
+            <input class="ck-campo" id="ck-ig-nome" type="text" placeholder="Digite o nome da igreja para a oferta de 10%" autocomplete="off">
+            <p class="ck-dica" id="ck-ig-buscando" hidden>Buscando na base de igrejas...</p>
+            <div class="ck-lista-ig" id="ck-ig-lista" hidden></div>
+            <button type="button" class="ck-link" id="ck-ig-abrir-cadastro">Minha igreja não está na lista</button>
+            <div class="ck-cadastro" id="ck-ig-cadastro" hidden>
+              <p class="ck-cadastro-titulo">Cadastrar a minha igreja</p>
+              <label class="ck-rotulo" for="ck-ig-novo-nome">Nome da igreja</label>
+              <input class="ck-campo" id="ck-ig-novo-nome" type="text" placeholder="Nome da igreja">
+              <label class="ck-rotulo" for="ck-ig-nova-cidade">Cidade</label>
+              <input class="ck-campo" id="ck-ig-nova-cidade" type="text" placeholder="Cidade">
+              <p class="ck-rotulo">Estado</p>
+              <div class="ck-uf-grade" id="ck-ig-ufs"></div>
+              <div class="ck-erro" id="ck-erro-ig"></div>
+              <button type="button" class="ck-botao" id="ck-ig-cadastrar">Cadastrar e selecionar</button>
+              <button type="button" class="ck-link" id="ck-ig-voltar">Voltar para a busca</button>
+            </div>
+            <p class="ck-dica">Não tem igreja ou quer indicar depois? Sem problema: é só seguir para o pagamento aqui embaixo. Você pode indicar a sua igreja quando quiser, no aplicativo.</p>
+          </div>
+          <div class="ck-ig-sel" id="ck-ig-sel" hidden>
+            <span id="ck-ig-sel-texto"></span>
+            <button type="button" id="ck-ig-trocar">Trocar</button>
+          </div>
+        </div>
+
         <div class="ck-metodos" id="ck-metodos">
           <button type="button" class="ck-metodo on" id="ck-met-pixauto">
             <strong>Pix Automático</strong>
@@ -641,7 +719,8 @@
         <h3>Assinatura ativada! 🙏</h3>
         <p id="ck-sucesso-texto">Sua Presença Diária está ativa.</p>
         <p>Para entrar, use o e-mail <span class="ck-email" id="ck-sucesso-email"></span> e a senha que você acabou de criar, no site ou no aplicativo.</p>
-        <a class="ck-botao" href="https://iadedeus.com.br" style="text-decoration:none;">Entrar na IA de Deus</a>
+        <p class="ck-contagem" id="ck-sucesso-contagem"></p>
+        <a class="ck-botao" href="https://iadedeus.com.br" style="text-decoration:none;">Ir agora</a>
         <a class="ck-botao-sec" href="https://play.google.com/store/apps/details?id=br.com.techpaymentbrazil.iadedeus" target="_blank" rel="noopener" style="text-decoration:none;">Baixar o aplicativo no Google Play</a>
       </div>
     </div>
@@ -756,7 +835,8 @@
     var estado = {
       plano: 'individual', metodo: 'pixauto',
       nome: '', email: '', contaCriada: false,
-      sessao: null, polling: null,
+      sessao: null, polling: null, redirecTimer: null,
+      igrejaSel: null,
       mpPaymentId: null, asaasInvoice: null, wooviEmv: null
     };
 
@@ -847,6 +927,13 @@
         if (s && s.access_token) estado.sessao = s;
       } catch (e) { /* sem sessão salva */ }
     }
+    // Chave padrão que o Supabase do site (app web) lê no navegador:
+    // sb-<ref do projeto>-auth-token. A sessão criada no checkout é
+    // espelhada nela, no formato do supabase-js, para a pessoa já cair
+    // logada ao ser direcionada para iadedeus.com.br (mesma origem).
+    // A chave própria do checkout (ia_checkout_sessao) continua
+    // existindo e é a que comanda a retomada de pagamento pendente.
+    var SB_SESSION_KEY = 'sb-ebzkrzuvmvjpacfelghr-auth-token';
     function guardarRespostaAuth(j) {
       if (j && j.access_token) {
         salvarSessao({
@@ -855,6 +942,18 @@
           expires_at: Date.now() + (j.expires_in || 3600) * 1000,
           user_id: j.user && j.user.id
         });
+        if (j.user) {
+          try {
+            store.set(SB_SESSION_KEY, JSON.stringify({
+              access_token: j.access_token,
+              token_type: j.token_type || 'bearer',
+              expires_in: j.expires_in || 3600,
+              expires_at: Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
+              refresh_token: j.refresh_token,
+              user: j.user
+            }));
+          } catch (e) { /* a sessão do checkout segue valendo */ }
+        }
         return true;
       }
       return false;
@@ -898,6 +997,154 @@
         }).then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; });
         });
+      });
+    }
+
+    // ---------- REST (mesmas tabelas do aplicativo) ----------
+    function sbRest(metodo, caminho, corpo, prefer) {
+      return tokenAtual().then(function (tok) {
+        if (!tok) throw new Error('sem_sessao');
+        var headers = {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + tok,
+          'Content-Type': 'application/json'
+        };
+        if (prefer) headers['Prefer'] = prefer;
+        var op = { method: metodo, headers: headers };
+        if (corpo) op.body = JSON.stringify(corpo);
+        return fetch(SB_URL + '/rest/v1/' + caminho, op).then(function (r) {
+          return r.text().then(function (t) {
+            var j = null;
+            try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+            return { status: r.status, json: j };
+          });
+        });
+      });
+    }
+
+    // ---------- Igreja da oferta de 10% (padrão do aplicativo) ----------
+    // Réplica do comportamento de src/lib/igrejas.ts e do paywall do
+    // app: a busca é na base `igrejas` do Brasil (pais BR), pelo nome
+    // normalizado (minúsculas, sem acentos), mostrando "Nome ·
+    // Cidade/UF"; se a igreja não estiver na base, o cadastro rápido
+    // a inclui na hora (nome, cidade e estado). A escolha é gravada no
+    // perfil (profiles.church_name e profiles.church_id, upsert pela
+    // id do usuário) no momento em que a pessoa segue para o
+    // pagamento, igual ao app. Sem escolha, nada é gravado e a compra
+    // segue normalmente.
+    var UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
+    var igrejaBuscaSeq = 0, igrejaBuscaTimer = null, igrejaUfSel = '';
+
+    function normalizarTexto(s) {
+      return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+    }
+    function rotuloIgreja(i) { return i.nome + ' · ' + i.cidade + '/' + i.uf; }
+
+    function buscarIgrejasCk(termo) {
+      var norm = normalizarTexto(termo);
+      if (norm.length < 2) return Promise.resolve([]);
+      var caminho = 'igrejas?select=id,nome,cidade,uf,pais&pais=eq.BR' +
+        '&nome_norm=ilike.' + encodeURIComponent('%' + norm + '%') +
+        '&order=nome.asc&limit=8';
+      return sbRest('GET', caminho).then(function (res) {
+        return (res.status < 300 && Array.isArray(res.json)) ? res.json : [];
+      }).catch(function () { return []; });
+    }
+    function criarIgrejaCk(dados) {
+      var nome = dados.nome.trim();
+      var cidade = dados.cidade.trim();
+      return sbRest('POST', 'igrejas?select=id,nome,cidade,uf,pais', {
+        nome: nome,
+        nome_norm: normalizarTexto(nome),
+        cidade: cidade,
+        cidade_norm: normalizarTexto(cidade),
+        uf: dados.uf,
+        pais: 'BR',
+        criada_por: estado.sessao && estado.sessao.user_id
+      }, 'return=representation').then(function (res) {
+        if (res.status < 300 && Array.isArray(res.json) && res.json[0]) return res.json[0];
+        return null;
+      }).catch(function () { return null; });
+    }
+    function salvarIgrejaCk() {
+      var ig = estado.igrejaSel;
+      if (!ig || !estado.sessao || !estado.sessao.user_id) return Promise.resolve();
+      return sbRest('POST', 'profiles', {
+        id: estado.sessao.user_id,
+        church_name: rotuloIgreja(ig),
+        church_id: ig.id
+      }, 'resolution=merge-duplicates').then(function () { /* segue para o pagamento */ })
+        .catch(function () { /* a escolha da igreja nunca trava a compra */ });
+    }
+    function mostrarIgrejaSel() {
+      var ig = estado.igrejaSel;
+      $('ck-ig-busca').hidden = !!ig;
+      $('ck-ig-sel').hidden = !ig;
+      if (ig) $('ck-ig-sel-texto').textContent = '⛪ ' + rotuloIgreja(ig);
+    }
+    function aoDigitarIgreja() {
+      var termo = val('ck-ig-nome').trim();
+      var lista = $('ck-ig-lista');
+      if (igrejaBuscaTimer) clearTimeout(igrejaBuscaTimer);
+      if (termo.length < 2) {
+        lista.hidden = true;
+        lista.innerHTML = '';
+        $('ck-ig-buscando').hidden = true;
+        return;
+      }
+      $('ck-ig-buscando').hidden = false;
+      var minha = ++igrejaBuscaSeq;
+      igrejaBuscaTimer = setTimeout(function () {
+        buscarIgrejasCk(termo).then(function (res) {
+          if (igrejaBuscaSeq !== minha) return;
+          $('ck-ig-buscando').hidden = true;
+          lista.innerHTML = '';
+          res.forEach(function (i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = rotuloIgreja(i);
+            b.addEventListener('click', function () {
+              estado.igrejaSel = i;
+              mostrarIgrejaSel();
+            });
+            lista.appendChild(b);
+          });
+          lista.hidden = res.length === 0;
+        });
+      }, 300);
+    }
+    function montarUfs() {
+      var grade = $('ck-ig-ufs');
+      grade.innerHTML = '';
+      UFS.forEach(function (uf) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ck-uf-chip' + (igrejaUfSel === uf ? ' on' : '');
+        b.textContent = uf;
+        b.addEventListener('click', function () {
+          igrejaUfSel = uf;
+          montarUfs();
+        });
+        grade.appendChild(b);
+      });
+    }
+    function cadastrarIgrejaCk() {
+      erro('ck-erro-ig', '');
+      var nome = val('ck-ig-novo-nome').trim();
+      var cidade = val('ck-ig-nova-cidade').trim();
+      if (nome.length < 3) { erro('ck-erro-ig', 'Digite o nome da igreja.'); return; }
+      if (cidade.length < 2) { erro('ck-erro-ig', 'Digite a cidade da igreja.'); return; }
+      if (!igrejaUfSel) { erro('ck-erro-ig', 'Escolha o estado da igreja.'); return; }
+      var btn = $('ck-ig-cadastrar');
+      btn.disabled = true;
+      btn.textContent = 'Cadastrando...';
+      criarIgrejaCk({ nome: nome, cidade: cidade, uf: igrejaUfSel }).then(function (criada) {
+        btn.disabled = false;
+        btn.textContent = 'Cadastrar e selecionar';
+        if (!criada) { erro('ck-erro-ig', 'Não foi possível cadastrar. Tente de novo.'); return; }
+        estado.igrejaSel = criada;
+        $('ck-ig-cadastro').hidden = true;
+        mostrarIgrejaSel();
       });
     }
 
@@ -1046,6 +1293,34 @@
         'Sua Presença Diária (' + P.rotulo + ') está ativa e tudo já está liberado para você. Bom proveito!';
       mostrarEtapa(3);
       $('assinar').scrollIntoView({ behavior: 'smooth' });
+      iniciarRedirecionamento();
+    }
+
+    // Confirmação detectada: a página mostra a confirmação, conta
+    // alguns segundos e direciona sozinha para o site, sem depender
+    // de clique (o botão "Ir agora" fica como atalho). A sessão
+    // criada no checkout está espelhada na chave padrão do Supabase,
+    // então a pessoa já cai logada em iadedeus.com.br. No cartão
+    // (Asaas em nova aba), este redirecionamento acontece NESTA aba,
+    // quando o polling confirma o pagamento.
+    function iniciarRedirecionamento() {
+      var falta = 5;
+      var el = $('ck-sucesso-contagem');
+      function desenhar() {
+        if (el) el.textContent = 'Você será direcionado para a IA de Deus em ' + falta + ' segundos...';
+      }
+      desenhar();
+      if (estado.redirecTimer) clearInterval(estado.redirecTimer);
+      estado.redirecTimer = setInterval(function () {
+        falta -= 1;
+        if (falta <= 0) {
+          clearInterval(estado.redirecTimer);
+          estado.redirecTimer = null;
+          window.location.href = 'https://iadedeus.com.br';
+          return;
+        }
+        desenhar();
+      }, 1000);
     }
 
     // ---------- Pix Automático (Woovi) ----------
@@ -1115,7 +1390,9 @@
       var tel = soDigitos(val('ck-w-tel'));
       if (tel) corpo.telefone = tel;
       if (PLANOS[estado.plano].familia) corpo.plano_tipo = 'familia';
-      sbInvoke('woovi-subscribe', corpo).then(function (res) {
+      salvarIgrejaCk().then(function () {
+        return sbInvoke('woovi-subscribe', corpo);
+      }).then(function (res) {
         var j = res.json || {};
         if (j.ok && j.emv) {
           beginCheckout();
@@ -1173,7 +1450,9 @@
       btn.textContent = 'Abrindo o pagamento...';
       var corpo = { method: 'criar', nome: estado.nome, email: estado.email, cpf: cpf };
       if (PLANOS[estado.plano].familia) corpo.plano_tipo = 'familia';
-      sbInvoke('asaas-subscribe', corpo).then(function (res) {
+      salvarIgrejaCk().then(function () {
+        return sbInvoke('asaas-subscribe', corpo);
+      }).then(function (res) {
         var j = res.json || {};
         if (j.ok && j.active) { sucesso(); return; }
         if (j.ok && j.invoice_url) {
@@ -1241,7 +1520,9 @@
       if (typeof window !== 'undefined' && window.MP_DEVICE_SESSION_ID) {
         corpo.device_id = window.MP_DEVICE_SESSION_ID;
       }
-      sbInvoke('mp-subscribe', corpo).then(function (res) {
+      salvarIgrejaCk().then(function () {
+        return sbInvoke('mp-subscribe', corpo);
+      }).then(function (res) {
         var j = res.json || {};
         if (j.ok && j.payment_id) {
           beginCheckout();
@@ -1300,6 +1581,24 @@
         });
       });
       $('ck-form-conta').addEventListener('submit', criarConta);
+      $('ck-ig-nome').addEventListener('input', aoDigitarIgreja);
+      $('ck-ig-trocar').addEventListener('click', function () {
+        estado.igrejaSel = null;
+        $('ck-ig-nome').value = '';
+        var lista = $('ck-ig-lista');
+        lista.hidden = true;
+        lista.innerHTML = '';
+        mostrarIgrejaSel();
+      });
+      $('ck-ig-abrir-cadastro').addEventListener('click', function () {
+        $('ck-ig-novo-nome').value = val('ck-ig-nome').trim();
+        $('ck-ig-cadastro').hidden = false;
+      });
+      $('ck-ig-voltar').addEventListener('click', function () {
+        $('ck-ig-cadastro').hidden = true;
+      });
+      $('ck-ig-cadastrar').addEventListener('click', cadastrarIgrejaCk);
+      montarUfs();
       $('ck-met-pixauto').addEventListener('click', function () { selecionarMetodo('pixauto'); });
       $('ck-met-cartao').addEventListener('click', function () { selecionarMetodo('cartao'); });
       $('ck-form-woovi').addEventListener('submit', gerarWoovi);

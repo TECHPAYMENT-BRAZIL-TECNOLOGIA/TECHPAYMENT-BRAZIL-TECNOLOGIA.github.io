@@ -240,6 +240,103 @@
   .barra-fixa .preco strong{display:block;font-size:18px;color:var(--champagne);}
   .barra-fixa .btn{flex-shrink:0;}
 
+  /* ---------- Checkout independente ---------- */
+  [hidden]{display:none !important;}
+  .checkout{background:var(--paper);border-top:1px solid #EFE3C8;border-bottom:1px solid #EFE3C8;}
+  .ck-caixa{
+    max-width:640px;margin:0 auto;background:var(--cream);
+    border:1px solid #EFE3C8;border-radius:var(--radius);
+    padding:28px 24px;box-shadow:0 6px 22px rgba(58,37,24,.08);
+  }
+  .ck-resumo{
+    text-align:center;background:rgba(111,118,98,.12);
+    border:1px solid rgba(111,118,98,.35);border-radius:14px;
+    padding:14px 16px;margin-bottom:20px;color:var(--coffee);font-size:15.5px;
+  }
+  .ck-resumo strong{color:var(--olive-dark);font-size:17px;}
+  .ck-resumo .ck-trocar{
+    display:inline-block;margin-top:4px;color:var(--olive-deep);
+    font-weight:700;font-size:13.5px;text-decoration:underline;cursor:pointer;background:none;border:none;
+  }
+  .ck-passos{
+    list-style:none;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;
+    margin-bottom:22px;font-size:13px;font-weight:700;color:var(--muted);
+  }
+  .ck-passos li{padding:6px 12px;border-radius:999px;background:#F1E7CB;}
+  .ck-passos li.on{background:var(--olive-deep);color:var(--champagne);}
+  .ck-rotulo{display:block;font-weight:700;font-size:14px;color:var(--coffee);margin:14px 0 6px;}
+  .ck-campo{
+    width:100%;background:var(--paper);
+    border:1px solid #D8C894;border-radius:12px;padding:13px 15px;
+    font-size:16px;color:var(--brown);font-family:inherit;
+  }
+  .ck-campo:focus{outline:2px solid var(--olive);outline-offset:1px;}
+  .ck-linha{display:flex;gap:12px;}
+  .ck-linha .ck-col-num{flex:.9;}
+  .ck-linha .ck-col-comp{flex:1.6;}
+  .ck-dica{color:var(--muted);font-size:13px;margin-top:6px;}
+  .ck-check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13.5px;color:var(--coffee);}
+  .ck-check input{width:20px;height:20px;margin-top:1px;accent-color:var(--olive-deep);flex-shrink:0;}
+  .ck-check a{color:var(--olive-deep);font-weight:700;}
+  .ck-erro{
+    display:none;background:#FBE9E7;color:#8E2F22;border-radius:12px;
+    padding:13px 15px;font-size:14.5px;line-height:1.5;margin-top:16px;
+  }
+  .ck-erro.visivel{display:block;}
+  .ck-botao{
+    display:block;width:100%;margin-top:20px;border:1px solid #d9be6d;cursor:pointer;
+    background:linear-gradient(180deg,var(--champagne),var(--champagne-deep));
+    color:var(--brown);font-weight:800;font-size:17px;font-family:inherit;
+    border-radius:999px;padding:15px 24px;box-shadow:0 4px 14px rgba(58,37,24,.18);
+  }
+  .ck-botao:disabled{opacity:.55;cursor:wait;}
+  .ck-botao-sec{
+    display:block;width:100%;margin-top:12px;cursor:pointer;background:transparent;
+    border:2px solid var(--champagne-deep);color:var(--brown);
+    font-weight:700;font-size:15.5px;font-family:inherit;border-radius:999px;padding:12px 20px;
+  }
+  .ck-miudo{color:var(--muted);font-size:12.5px;line-height:1.55;text-align:center;margin-top:14px;}
+  .ck-metodos{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:8px;}
+  .ck-metodo{
+    text-align:left;background:var(--paper);border:2px solid #EFE3C8;border-radius:14px;
+    padding:16px 18px;cursor:pointer;font-family:inherit;width:100%;
+  }
+  .ck-metodo strong{display:block;font-size:16.5px;color:var(--brown);}
+  .ck-metodo span{font-size:13.5px;color:var(--coffee);}
+  .ck-metodo.on{border-color:var(--olive);border-width:3px;background:rgba(111,118,98,.12);}
+  .ck-painel{margin-top:8px;}
+  .ck-explica{color:var(--coffee);font-size:14.5px;line-height:1.6;}
+  .ck-qr{text-align:center;}
+  .ck-qr .ck-qr-img{
+    width:240px;height:240px;margin:16px auto 8px;background:#fff;
+    border:1px solid #EFE3C8;border-radius:12px;padding:8px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ck-qr .ck-qr-img img,.ck-qr .ck-qr-img svg{width:100%;height:100%;}
+  .ck-emv{
+    word-break:break-all;font-size:11.5px;color:var(--muted);line-height:1.5;
+    background:var(--paper);border:1px dashed #D8C894;border-radius:10px;padding:10px 12px;margin-top:10px;
+  }
+  .ck-esperando{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;color:var(--muted);font-size:14px;}
+  .ck-spinner{
+    width:20px;height:20px;border-radius:50%;flex-shrink:0;
+    border:3px solid #E8D189;border-top-color:var(--olive-deep);
+    animation:ck-gira 0.9s linear infinite;
+  }
+  @keyframes ck-gira{to{transform:rotate(360deg);}}
+  .ck-sucesso{text-align:center;}
+  .ck-sucesso h3{font-size:23px;color:var(--olive-dark);margin-bottom:10px;}
+  .ck-sucesso p{color:var(--coffee);font-size:15.5px;line-height:1.6;margin-bottom:10px;}
+  .ck-sucesso .ck-email{font-weight:800;color:var(--olive-dark);}
+  .ck-aviso{
+    background:var(--champagne);border-radius:14px;padding:18px;margin-top:6px;text-align:center;
+  }
+  .ck-aviso h3{font-size:18px;color:var(--brown);margin-bottom:6px;}
+  .ck-aviso p{color:var(--brown);font-size:14.5px;line-height:1.6;}
+  @media (min-width:700px){
+    .ck-metodos{grid-template-columns:1fr 1fr;}
+  }
+
   /* ---------- Responsivo ---------- */
   @media (max-width:767px){
     .barra-fixa{display:flex;}
@@ -364,7 +461,7 @@
           <li>Leitura e explicação da Bíblia</li>
           <li>No celular, no tablet e no computador</li>
         </ul>
-        <a class="btn" href="https://iadedeus.com.br/paywall?plano=individual" data-plano="individual" data-valor="24.90">Assinar o Individual</a>
+        <a class="btn" href="#assinar" data-plano="individual" data-valor="24.90">Assinar o Individual</a>
       </div>
       <div class="plano">
         <h3>Família</h3>
@@ -377,7 +474,7 @@
           <li>Área Kids liberada para os filhos</li>
           <li>No celular, no tablet e no computador</li>
         </ul>
-        <a class="btn" href="https://iadedeus.com.br/paywall?plano=familia" data-plano="familia" data-valor="39.90">Assinar o Família</a>
+        <a class="btn" href="#assinar" data-plano="familia" data-valor="39.90">Assinar o Família</a>
       </div>
       <div class="plano destaque">
         <div class="selo">Melhor custo</div>
@@ -391,10 +488,163 @@
           <li>Leitura e explicação da Bíblia</li>
           <li>No celular, no tablet e no computador</li>
         </ul>
-        <a class="btn" href="https://iadedeus.com.br/paywall?plano=anual" data-plano="anual" data-valor="199.00">Assinar o anual</a>
+        <a class="btn" href="#assinar" data-plano="anual" data-valor="199.00">Assinar o anual</a>
       </div>
     </div>
     <p class="planos-nota">Nos planos mensais, a cobrança é recorrente no Pix Automático ou no cartão de crédito. Sem fidelidade: cancele quando quiser.</p>
+  </div>
+</section>
+
+<!-- Checkout independente: a conta é criada e o pagamento acontece
+     aqui mesmo, pelas mesmas funções de backend do aplicativo
+     (woovi-subscribe, asaas-subscribe e mp-subscribe do Supabase). -->
+<section id="assinar" class="checkout" hidden>
+  <div class="container">
+    <h2 class="secao-titulo">Assine agora, sem sair desta página</h2>
+    <p class="secao-sub">Você cria a sua conta, paga aqui mesmo e já sai com o acesso liberado.</p>
+    <div class="ck-caixa">
+      <div class="ck-resumo" id="ck-resumo"></div>
+      <ol class="ck-passos">
+        <li id="ck-passo-1" class="on">1. Seus dados</li>
+        <li id="ck-passo-2">2. Pagamento</li>
+        <li id="ck-passo-3">3. Pronto</li>
+      </ol>
+
+      <!-- Etapa 1: dados da conta -->
+      <form id="ck-form-conta" novalidate>
+        <label class="ck-rotulo" for="ck-nome">Nome completo</label>
+        <input class="ck-campo" id="ck-nome" type="text" autocomplete="name" placeholder="Seu nome completo">
+        <label class="ck-rotulo" for="ck-email">E-mail</label>
+        <input class="ck-campo" id="ck-email" type="email" autocomplete="email" placeholder="Seu e-mail">
+        <label class="ck-rotulo" for="ck-email2">Confirme o e-mail</label>
+        <input class="ck-campo" id="ck-email2" type="email" autocomplete="email" placeholder="Digite o e-mail de novo">
+        <label class="ck-rotulo" for="ck-senha">Crie uma senha</label>
+        <input class="ck-campo" id="ck-senha" type="password" autocomplete="new-password" placeholder="Pelo menos 6 caracteres">
+        <p class="ck-dica">É com este e-mail e esta senha que você entra no aplicativo e no site depois do pagamento.</p>
+        <label class="ck-check">
+          <input type="checkbox" id="ck-termos">
+          <span>Li e aceito os <a href="https://iadedeus.com.br/ia-de-deus-legal/termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="https://iadedeus.com.br/ia-de-deus-legal/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+        </label>
+        <div class="ck-erro" id="ck-erro-conta"></div>
+        <button class="ck-botao" id="ck-btn-conta" type="submit">Criar minha conta e ir ao pagamento</button>
+      </form>
+
+      <!-- Etapa 2: pagamento -->
+      <div id="ck-pagamento" hidden>
+        <div class="ck-metodos" id="ck-metodos">
+          <button type="button" class="ck-metodo on" id="ck-met-pixauto">
+            <strong>Pix Automático</strong>
+            <span>Você autoriza uma vez no app do seu banco e a mensalidade sai sozinha todo mês, sem precisar de cartão.</span>
+          </button>
+          <button type="button" class="ck-metodo" id="ck-met-cartao">
+            <strong>Cartão de crédito</strong>
+            <span>Cobrado automaticamente todo mês no seu cartão, na página segura da Asaas.</span>
+          </button>
+        </div>
+
+        <!-- Pix Automático (Woovi) -->
+        <div class="ck-painel" id="ck-painel-pixauto">
+          <p class="ck-explica">O Pix Automático pede o seu CPF e o seu endereço (é uma exigência do Banco Central para a recorrência). Você gera o QR, autoriza no app do banco pagando a primeira mensalidade e as próximas saem sozinhas.</p>
+          <form id="ck-form-woovi" novalidate>
+            <label class="ck-rotulo" for="ck-w-cpf">CPF</label>
+            <input class="ck-campo" id="ck-w-cpf" type="text" inputmode="numeric" placeholder="000.000.000-00">
+            <label class="ck-rotulo" for="ck-w-tel">Celular (opcional)</label>
+            <input class="ck-campo" id="ck-w-tel" type="tel" placeholder="(41) 99999-9999">
+            <label class="ck-rotulo" for="ck-w-cep">CEP</label>
+            <input class="ck-campo" id="ck-w-cep" type="text" inputmode="numeric" placeholder="00000-000">
+            <p class="ck-dica" id="ck-w-cep-dica">Pelo CEP, a rua, o bairro, a cidade e o estado se preenchem sozinhos. Você só confere e coloca o número.</p>
+            <label class="ck-rotulo" for="ck-w-rua">Rua ou avenida</label>
+            <input class="ck-campo" id="ck-w-rua" type="text" placeholder="Nome da rua">
+            <div class="ck-linha">
+              <div class="ck-col-num">
+                <label class="ck-rotulo" for="ck-w-num">Número</label>
+                <input class="ck-campo" id="ck-w-num" type="text" placeholder="123">
+              </div>
+              <div class="ck-col-comp">
+                <label class="ck-rotulo" for="ck-w-comp">Complemento (opcional)</label>
+                <input class="ck-campo" id="ck-w-comp" type="text" placeholder="Apto, bloco, casa...">
+              </div>
+            </div>
+            <label class="ck-rotulo" for="ck-w-bairro">Bairro</label>
+            <input class="ck-campo" id="ck-w-bairro" type="text" placeholder="Seu bairro">
+            <div class="ck-linha">
+              <div class="ck-col-comp">
+                <label class="ck-rotulo" for="ck-w-cidade">Cidade</label>
+                <input class="ck-campo" id="ck-w-cidade" type="text" placeholder="Sua cidade">
+              </div>
+              <div class="ck-col-num">
+                <label class="ck-rotulo" for="ck-w-uf">UF</label>
+                <input class="ck-campo" id="ck-w-uf" type="text" placeholder="PR" maxlength="2" style="text-transform:uppercase;">
+              </div>
+            </div>
+            <div class="ck-erro" id="ck-erro-woovi"></div>
+            <button class="ck-botao" id="ck-btn-woovi" type="submit">Gerar o QR da autorização</button>
+            <p class="ck-miudo">Ao autorizar, você concorda com a cobrança mensal pelo Pix Automático. Cancele quando quiser, sem multa.</p>
+          </form>
+          <div class="ck-qr" id="ck-woovi-qr" hidden>
+            <div class="ck-aviso">
+              <h3>Autorize no app do seu banco</h3>
+              <p>1. Abra o app do seu banco (não use a câmera do celular).<br>
+              2. Na área Pix, toque em Ler QR Code e aponte para o código abaixo, ou copie o código Pix e cole no app do banco.<br>
+              3. Confira e confirme: você paga agora a primeira mensalidade e, no mesmo ato, autoriza as próximas.</p>
+            </div>
+            <div class="ck-qr-img" id="ck-woovi-qr-img"></div>
+            <div class="ck-emv" id="ck-woovi-emv"></div>
+            <button type="button" class="ck-botao-sec" id="ck-woovi-copiar">Copiar o código Pix</button>
+            <a class="ck-botao-sec" id="ck-woovi-link" href="#" target="_blank" rel="noopener" hidden style="text-decoration:none;">Abrir a página de autorização</a>
+            <div class="ck-esperando"><span class="ck-spinner"></span> Aguardando a confirmação do seu banco...</div>
+          </div>
+          <div class="ck-aviso" id="ck-woovi-recusado" hidden>
+            <h3>A autorização não foi concluída</h3>
+            <p>Parece que a autorização no app do banco não foi confirmada. Sem problema: você pode tentar de novo ou escolher o cartão.</p>
+            <button type="button" class="ck-botao-sec" id="ck-woovi-denovo">Tentar novamente</button>
+          </div>
+        </div>
+
+        <!-- Cartão recorrente (Asaas) -->
+        <div class="ck-painel" id="ck-painel-cartao" hidden>
+          <p class="ck-explica">Você paga o plano mensal com o seu cartão na página segura da Asaas (abre em uma nova aba) e esta página confirma a sua assinatura sozinha. Nenhum dado do seu cartão passa pelo nosso site.</p>
+          <form id="ck-form-asaas" novalidate>
+            <label class="ck-rotulo" for="ck-a-cpf">CPF</label>
+            <input class="ck-campo" id="ck-a-cpf" type="text" inputmode="numeric" placeholder="000.000.000-00">
+            <div class="ck-erro" id="ck-erro-asaas"></div>
+            <button class="ck-botao" id="ck-btn-asaas" type="submit">Continuar para pagar com cartão</button>
+            <p class="ck-miudo">Pagamento processado pela Asaas, na página segura deles. A cobrança renova automaticamente todo mês e você pode cancelar quando quiser.</p>
+          </form>
+          <div class="ck-qr" id="ck-asaas-espera" hidden>
+            <div class="ck-aviso">
+              <h3>Conclua o pagamento na aba da Asaas</h3>
+              <p>A página segura da Asaas abriu em uma nova aba. Digite o seu cartão lá e volte para cá: a confirmação aparece aqui sozinha.</p>
+            </div>
+            <div class="ck-esperando"><span class="ck-spinner"></span> Confirmando o seu pagamento...</div>
+            <button type="button" class="ck-botao-sec" id="ck-asaas-verificar">Verificar de novo</button>
+            <a class="ck-botao-sec" id="ck-asaas-reabrir" href="#" target="_blank" rel="noopener" style="text-decoration:none;">A aba não abriu? Abrir a página da Asaas</a>
+          </div>
+        </div>
+
+        <!-- Pix do plano anual (Mercado Pago) -->
+        <div class="ck-painel" id="ck-painel-pix" hidden>
+          <p class="ck-explica">Um único pagamento no Pix pelos 12 meses do plano anual. Gere o código, pague no app do seu banco e esta tela confirma sozinha assim que o pagamento for aprovado.</p>
+          <div class="ck-erro" id="ck-erro-mp"></div>
+          <button type="button" class="ck-botao" id="ck-btn-mp">Gerar o Pix do plano anual</button>
+          <div class="ck-qr" id="ck-mp-qr" hidden>
+            <div class="ck-qr-img" id="ck-mp-qr-img"></div>
+            <div class="ck-emv" id="ck-mp-emv"></div>
+            <button type="button" class="ck-botao-sec" id="ck-mp-copiar">Copiar o código Pix</button>
+            <div class="ck-esperando"><span class="ck-spinner"></span> Aguardando o seu pagamento...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 3: sucesso -->
+      <div id="ck-sucesso" class="ck-sucesso" hidden>
+        <h3>Assinatura ativada! 🙏</h3>
+        <p id="ck-sucesso-texto">Sua Presença Diária está ativa.</p>
+        <p>Para entrar, use o e-mail <span class="ck-email" id="ck-sucesso-email"></span> e a senha que você acabou de criar, no site ou no aplicativo.</p>
+        <a class="ck-botao" href="https://iadedeus.com.br" style="text-decoration:none;">Entrar na IA de Deus</a>
+        <a class="ck-botao-sec" href="https://play.google.com/store/apps/details?id=br.com.techpaymentbrazil.iadedeus" target="_blank" rel="noopener" style="text-decoration:none;">Baixar o aplicativo no Google Play</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -464,36 +714,655 @@
   <a class="btn btn-pequeno" href="#planos">Quero assinar</a>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-  // Repassa para o paywall todos os parâmetros recebidos nesta página
-  // (UTMs e eventual indicação de parceiro) e marca o plano do botão.
+  // Checkout independente da página de vendas (decisão do Samoel em
+  // 08/12/2026): a conta é criada e o pagamento acontece aqui mesmo,
+  // chamando as MESMAS funções de backend do aplicativo
+  // (woovi-subscribe, asaas-subscribe e mp-subscribe), com a chave
+  // pública do projeto Supabase, a mesma que o site usa. A atribuição
+  // de parceiro viaja como partner_numero no corpo das chamadas e as
+  // UTMs ficam guardadas em ia_utms, nos mesmos moldes do aplicativo.
   (function () {
-    var recebidos = new URLSearchParams(window.location.search);
-    document.querySelectorAll('[data-plano]').forEach(function (botao) {
-      var plano = botao.getAttribute('data-plano');
-      var params = new URLSearchParams(recebidos.toString());
-      params.set('plano', plano);
-      botao.setAttribute('href', 'https://iadedeus.com.br/paywall?' + params.toString());
-      botao.addEventListener('click', function () {
-        var valor = parseFloat(botao.getAttribute('data-valor'));
-        if (typeof gtag === 'function') {
-          gtag('event', 'begin_checkout', {
-            currency: 'BRL',
-            value: valor,
-            items: [{ item_id: plano, item_name: 'IA de Deus ' + plano }]
-          });
+    'use strict';
+
+    var SB_URL = 'https://ebzkrzuvmvjpacfelghr.supabase.co';
+    var SB_KEY = 'sb_publishable_r7AZRtnP6EzFfVGAzAZDnA_0rYKdOAE';
+    var POLICY_VERSION = '2026-09-30';
+    var PLANOS = {
+      individual: { rotulo: 'Individual', valor: 24.90, precoTxt: 'R$ 24,90 por mês', mensal: true, familia: false },
+      familia: { rotulo: 'Família', valor: 39.90, precoTxt: 'R$ 39,90 por mês', mensal: true, familia: true },
+      anual: { rotulo: 'Anual', valor: 199.00, precoTxt: 'R$ 199,00 por ano', mensal: false, familia: false }
+    };
+
+    // Armazenamento seguro (com reserva em memória): em navegadores
+    // internos de aplicativo o localStorage pode lançar erro, e nem
+    // por isso o checkout pode parar (lição permanente do projeto).
+    var memoria = {};
+    var store = {
+      get: function (k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return memoria[k] || null; }
+      },
+      set: function (k, v) {
+        memoria[k] = v;
+        try { window.localStorage.setItem(k, v); } catch (e) { /* segue em memória */ }
+      },
+      del: function (k) {
+        delete memoria[k];
+        try { window.localStorage.removeItem(k); } catch (e) { /* nada */ }
+      }
+    };
+
+    var estado = {
+      plano: 'individual', metodo: 'pixauto',
+      nome: '', email: '', contaCriada: false,
+      sessao: null, polling: null,
+      mpPaymentId: null, asaasInvoice: null, wooviEmv: null
+    };
+
+    function $(id) { return document.getElementById(id); }
+    function val(id) { var el = $(id); return el ? el.value : ''; }
+    function soDigitos(t) { return (t || '').replace(/\D/g, ''); }
+    function mascararCpf(t) {
+      var d = soDigitos(t).slice(0, 11);
+      return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    }
+    function cpfValido(d) {
+      if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+      for (var pos = 9; pos <= 10; pos++) {
+        var soma = 0;
+        for (var i = 0; i < pos; i++) soma += Number(d[i]) * (pos + 1 - i);
+        if ((soma * 10) % 11 % 10 !== Number(d[pos])) return false;
+      }
+      return true;
+    }
+    function mascararCep(t) {
+      var d = soDigitos(t).slice(0, 8);
+      return d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+    }
+    function emailValido(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+    function erro(id, msg) {
+      var e = $(id);
+      if (!e) return;
+      if (msg) { e.textContent = msg; e.classList.add('visivel'); }
+      else { e.textContent = ''; e.classList.remove('visivel'); }
+    }
+
+    // ---------- Origem: UTMs e carimbo do parceiro (padrão do app) ----------
+    function capturarOrigem() {
+      var p = new URLSearchParams(window.location.search);
+      var utms = {};
+      var mudou = false;
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        var v = p.get(k);
+        if (v) { utms[k] = v; mudou = true; }
+      });
+      var parc = p.get('parceiro') || p.get('partner_numero');
+      if (parc && /^\d+$/.test(parc)) {
+        store.set('ia_parceiro_numero', parc);
+        utms.parceiro_numero = parc;
+        mudou = true;
+      }
+      if (mudou) {
+        var ant = {};
+        try { ant = JSON.parse(store.get('ia_utms') || '{}'); } catch (e) { ant = {}; }
+        var merged = {};
+        Object.keys(ant).forEach(function (k) { merged[k] = ant[k]; });
+        Object.keys(utms).forEach(function (k) { merged[k] = utms[k]; });
+        store.set('ia_utms', JSON.stringify(merged));
+      }
+    }
+    function lerUtms() {
+      try { return JSON.parse(store.get('ia_utms') || '{}'); } catch (e) { return {}; }
+    }
+    function parceiroAtual() {
+      var n = parseInt(store.get('ia_parceiro_numero') || '', 10);
+      return (isFinite(n) && n > 0) ? n : null;
+    }
+
+    // ---------- Medição (mesmos eventos do aplicativo) ----------
+    function gaEvento(nome, params) {
+      if (typeof gtag !== 'function') return;
+      var p = lerUtms();
+      Object.keys(params || {}).forEach(function (k) { p[k] = params[k]; });
+      gtag('event', nome, p);
+    }
+    function fbqEvento(nome, params) {
+      if (typeof fbq === 'function') fbq('track', nome, params || {});
+    }
+    function beginCheckout() {
+      var P = PLANOS[estado.plano];
+      gaEvento('begin_checkout', { value: P.valor, currency: 'BRL', item_name: 'Presença Diária' });
+      fbqEvento('InitiateCheckout', { value: P.valor, currency: 'BRL', content_name: 'Presença Diária' });
+    }
+
+    // ---------- Sessão Supabase (Auth e funções, por fetch) ----------
+    function salvarSessao(s) {
+      estado.sessao = s;
+      store.set('ia_checkout_sessao', JSON.stringify(s));
+    }
+    function lerSessaoSalva() {
+      try {
+        var s = JSON.parse(store.get('ia_checkout_sessao') || 'null');
+        if (s && s.access_token) estado.sessao = s;
+      } catch (e) { /* sem sessão salva */ }
+    }
+    function guardarRespostaAuth(j) {
+      if (j && j.access_token) {
+        salvarSessao({
+          access_token: j.access_token,
+          refresh_token: j.refresh_token,
+          expires_at: Date.now() + (j.expires_in || 3600) * 1000,
+          user_id: j.user && j.user.id
+        });
+        return true;
+      }
+      return false;
+    }
+    function authPost(caminho, corpo) {
+      return fetch(SB_URL + '/auth/v1/' + caminho, {
+        method: 'POST',
+        headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(corpo)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; });
+      });
+    }
+    function tokenAtual() {
+      var s = estado.sessao;
+      if (!s) return Promise.resolve(null);
+      if (s.expires_at && s.expires_at - Date.now() > 60000) return Promise.resolve(s.access_token);
+      if (!s.refresh_token) return Promise.resolve(s.access_token);
+      return authPost('token?grant_type=refresh_token', { refresh_token: s.refresh_token })
+        .then(function (res) {
+          if (guardarRespostaAuth(res.json)) return estado.sessao.access_token;
+          return s.access_token;
+        })
+        .catch(function () { return s.access_token; });
+    }
+    function sbInvoke(fn, corpoBase) {
+      return tokenAtual().then(function (tok) {
+        if (!tok) throw new Error('sem_sessao');
+        var corpo = {};
+        Object.keys(corpoBase || {}).forEach(function (k) { corpo[k] = corpoBase[k]; });
+        var parc = parceiroAtual();
+        if (parc) corpo.partner_numero = parc;
+        return fetch(SB_URL + '/functions/v1/' + fn, {
+          method: 'POST',
+          headers: {
+            'apikey': SB_KEY,
+            'Authorization': 'Bearer ' + tok,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(corpo)
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; });
+        });
+      });
+    }
+
+    // ---------- Etapas ----------
+    function mostrarEtapa(n) {
+      $('ck-form-conta').hidden = n !== 1;
+      $('ck-pagamento').hidden = n !== 2;
+      $('ck-sucesso').hidden = n !== 3;
+      [1, 2, 3].forEach(function (i) {
+        var li = $('ck-passo-' + i);
+        if (li) li.classList.toggle('on', i === n);
+      });
+      if (n === 2) $('ck-pagamento').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function mostrarPainel(nome) {
+      ['pixauto', 'cartao', 'pix'].forEach(function (m) {
+        var p = $('ck-painel-' + m);
+        if (p) p.hidden = m !== nome;
+      });
+    }
+    function selecionarMetodo(m) {
+      estado.metodo = m;
+      $('ck-met-pixauto').classList.toggle('on', m === 'pixauto');
+      $('ck-met-cartao').classList.toggle('on', m === 'cartao');
+      mostrarPainel(m);
+    }
+    function abrirCheckout(plano) {
+      estado.plano = PLANOS[plano] ? plano : 'individual';
+      var P = PLANOS[estado.plano];
+      $('ck-resumo').innerHTML =
+        'Plano escolhido: <strong>' + P.rotulo + ' · ' + P.precoTxt + '</strong><br>' +
+        '<button type="button" class="ck-trocar" id="ck-trocar">Trocar de plano</button>';
+      $('ck-trocar').addEventListener('click', function () {
+        $('planos').scrollIntoView({ behavior: 'smooth' });
+      });
+      if (P.mensal) {
+        $('ck-metodos').style.display = '';
+        selecionarMetodo(estado.metodo === 'pix' ? 'pixauto' : estado.metodo);
+      } else {
+        estado.metodo = 'pix';
+        $('ck-metodos').style.display = 'none';
+        mostrarPainel('pix');
+      }
+      garantirDeviceMp();
+      var sec = $('assinar');
+      sec.hidden = false;
+      mostrarEtapa(estado.contaCriada ? 2 : 1);
+      sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---------- Etapa 1: criação da conta ----------
+    function criarConta(ev) {
+      ev.preventDefault();
+      var nome = val('ck-nome').trim();
+      var email = val('ck-email').trim().toLowerCase();
+      var email2 = val('ck-email2').trim().toLowerCase();
+      var senha = val('ck-senha');
+      erro('ck-erro-conta', '');
+      if (nome.length < 5) { erro('ck-erro-conta', 'Digite o seu nome completo.'); return; }
+      if (!emailValido(email)) { erro('ck-erro-conta', 'Digite um e-mail válido para a sua conta.'); return; }
+      if (email2 !== email) { erro('ck-erro-conta', 'Os e-mails não são iguais. Confere a digitação, por favor.'); return; }
+      if (senha.length < 6) { erro('ck-erro-conta', 'A senha precisa de pelo menos 6 caracteres.'); return; }
+      if (!$('ck-termos').checked) { erro('ck-erro-conta', 'Para criar a conta, é preciso aceitar os Termos de Uso e a Política de Privacidade.'); return; }
+      var btn = $('ck-btn-conta');
+      btn.disabled = true;
+      btn.textContent = 'Criando a sua conta...';
+      authPost('signup', {
+        email: email,
+        password: senha,
+        data: {
+          nome: nome,
+          lgpd_terms_at: new Date().toISOString(),
+          lgpd_policy_version: POLICY_VERSION,
+          lgpd_marketing: false
         }
-        if (typeof fbq === 'function') {
-          fbq('track', 'InitiateCheckout', {
-            currency: 'BRL',
-            value: valor,
-            content_name: 'IA de Deus ' + plano,
-            content_ids: [plano],
-            content_type: 'product'
+      }).then(function (res) {
+        if (guardarRespostaAuth(res.json)) return true;
+        // E-mail já cadastrado: tenta entrar com a senha informada e
+        // seguir para o pagamento com a própria conta da pessoa.
+        return authPost('token?grant_type=password', { email: email, password: senha })
+          .then(function (res2) {
+            if (guardarRespostaAuth(res2.json)) return true;
+            throw new Error('email_ja_cadastrado');
           });
+      }).then(function () {
+        estado.nome = nome;
+        estado.email = email;
+        estado.contaCriada = true;
+        $('ck-senha').value = '';
+        var parc = parceiroAtual();
+        if (parc && estado.sessao && estado.sessao.user_id) {
+          // Carimbo do parceiro no perfil, como no aplicativo.
+          fetch(SB_URL + '/rest/v1/profiles', {
+            method: 'POST',
+            headers: {
+              'apikey': SB_KEY,
+              'Authorization': 'Bearer ' + estado.sessao.access_token,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({ id: estado.sessao.user_id, partner_numero: parc })
+          }).catch(function () { /* a atribuição principal vai pela assinatura */ });
+        }
+        gaEvento('sign_up', { content_name: 'Presença Diária' });
+        fbqEvento('CompleteRegistration', { content_name: 'Presença Diária' });
+        mostrarEtapa(2);
+      }).catch(function (e) {
+        btn.disabled = false;
+        btn.textContent = 'Criar minha conta e ir ao pagamento';
+        if (e && e.message === 'email_ja_cadastrado') {
+          erro('ck-erro-conta', 'Este e-mail já tem uma conta na IA de Deus e a senha digitada não conferiu. Confira a senha e tente de novo; se esqueceu a senha, recupere pelo aplicativo ou pelo site e depois conclua a assinatura por aqui.');
+        } else {
+          erro('ck-erro-conta', 'Não consegui criar a conta agora. Tente de novo em instantes.');
         }
       });
-    });
+    }
+
+    // ---------- Espera ativa (polling) ----------
+    function pararPolling() {
+      if (estado.polling) { clearInterval(estado.polling); estado.polling = null; }
+    }
+    function aguardar(fn, intervaloMs) {
+      pararPolling();
+      fn();
+      estado.polling = setInterval(fn, intervaloMs);
+    }
+    function salvarPendente(extra) {
+      var p = {
+        plano: estado.plano, metodo: estado.metodo,
+        nome: estado.nome, email: estado.email
+      };
+      Object.keys(extra || {}).forEach(function (k) { p[k] = extra[k]; });
+      store.set('ia_checkout_pendente', JSON.stringify(p));
+    }
+    function sucesso() {
+      pararPolling();
+      store.del('ia_checkout_pendente');
+      store.del('asaas_subscription_id');
+      var P = PLANOS[estado.plano];
+      // Purchase da Meta no ato da confirmação, como nos checkouts do
+      // app. O purchase do GA4 NÃO é disparado aqui: ele sai uma única
+      // vez, pela leitura da assinatura (ga-compra do aplicativo).
+      fbqEvento('Purchase', { value: P.valor, currency: 'BRL', content_name: 'Presença Diária' });
+      $('ck-sucesso-email').textContent = estado.email;
+      $('ck-sucesso-texto').textContent =
+        'Sua Presença Diária (' + P.rotulo + ') está ativa e tudo já está liberado para você. Bom proveito!';
+      mostrarEtapa(3);
+      $('assinar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---------- Pix Automático (Woovi) ----------
+    function buscarCep() {
+      var d = soDigitos(val('ck-w-cep'));
+      if (d.length !== 8) return;
+      $('ck-w-cep-dica').textContent = 'Buscando o endereço pelo CEP...';
+      fetch('https://viacep.com.br/ws/' + d + '/json/')
+        .then(function (r) { return r.json(); })
+        .then(function (dados) {
+          if (dados && !dados.erro) {
+            if (dados.logradouro) $('ck-w-rua').value = dados.logradouro;
+            if (dados.bairro) $('ck-w-bairro').value = dados.bairro;
+            if (dados.localidade) $('ck-w-cidade').value = dados.localidade;
+            if (dados.uf) $('ck-w-uf').value = dados.uf;
+            $('ck-w-cep-dica').textContent = 'Endereço encontrado pelo CEP. Confira e coloque o número.';
+          } else {
+            $('ck-w-cep-dica').textContent = 'Não encontrei esse CEP. Preencha o endereço à mão, por favor.';
+          }
+        })
+        .catch(function () {
+          $('ck-w-cep-dica').textContent = 'Preencha o endereço à mão, por favor.';
+        });
+    }
+    function desenharQr(el, texto) {
+      el.innerHTML = '';
+      if (typeof qrcode === 'function') {
+        try {
+          var qr = qrcode(0, 'M');
+          qr.addData(texto);
+          qr.make();
+          el.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
+          return;
+        } catch (e) { /* cai para o copia e cola */ }
+      }
+      el.innerHTML = '<p class="ck-dica" style="padding:14px;">Use o código Pix copia e cola logo abaixo.</p>';
+    }
+    function gerarWoovi(ev) {
+      ev.preventDefault();
+      var cpf = soDigitos(val('ck-w-cpf'));
+      var endereco = {
+        cep: soDigitos(val('ck-w-cep')),
+        rua: val('ck-w-rua').trim(),
+        numero: val('ck-w-num').trim(),
+        complemento: val('ck-w-comp').trim() || undefined,
+        bairro: val('ck-w-bairro').trim(),
+        cidade: val('ck-w-cidade').trim(),
+        uf: val('ck-w-uf').trim().toUpperCase()
+      };
+      erro('ck-erro-woovi', '');
+      var valido = cpfValido(cpf) && endereco.cep.length === 8 && endereco.rua &&
+        endereco.numero && endereco.bairro && endereco.cidade && endereco.uf.length === 2;
+      if (!valido) {
+        erro('ck-erro-woovi', 'Confira os campos: CPF válido e o endereço completo (o endereço é uma exigência do Pix Automático).');
+        return;
+      }
+      var btn = $('ck-btn-woovi');
+      btn.disabled = true;
+      btn.textContent = 'Gerando o QR...';
+      var corpo = {
+        method: 'criar',
+        nome: estado.nome,
+        email: estado.email,
+        cpf: cpf,
+        endereco: endereco
+      };
+      var tel = soDigitos(val('ck-w-tel'));
+      if (tel) corpo.telefone = tel;
+      if (PLANOS[estado.plano].familia) corpo.plano_tipo = 'familia';
+      sbInvoke('woovi-subscribe', corpo).then(function (res) {
+        var j = res.json || {};
+        if (j.ok && j.emv) {
+          beginCheckout();
+          estado.wooviEmv = j.emv;
+          $('ck-woovi-emv').textContent = j.emv;
+          desenharQr($('ck-woovi-qr-img'), j.emv);
+          var link = $('ck-woovi-link');
+          if (j.payment_link) { link.href = j.payment_link; link.hidden = false; }
+          $('ck-form-woovi').hidden = true;
+          $('ck-woovi-recusado').hidden = true;
+          $('ck-woovi-qr').hidden = false;
+          salvarPendente({ emv: j.emv, payment_link: j.payment_link || null });
+          aguardar(consultarWoovi, 5000);
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Gerar o QR da autorização';
+          erro('ck-erro-woovi', 'Não foi possível gerar a autorização agora. Tente novamente em instantes.');
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Gerar o QR da autorização';
+        erro('ck-erro-woovi', 'Não foi possível gerar a autorização agora. Tente novamente em instantes.');
+      });
+    }
+    function consultarWoovi() {
+      sbInvoke('woovi-subscribe', { method: 'status' }).then(function (res) {
+        var j = res.json || {};
+        if (j.ok && j.active) { sucesso(); return; }
+        if (j.pix_status && /REJECT|RECUS/i.test(j.pix_status)) {
+          pararPolling();
+          $('ck-woovi-qr').hidden = true;
+          $('ck-woovi-recusado').hidden = false;
+        }
+      }).catch(function () { /* a próxima rodada tenta de novo */ });
+    }
+
+    // ---------- Cartão recorrente (Asaas) ----------
+    function detalheAsaas(j) {
+      try {
+        var corpo = (j && (j.asaas_body || (j.detail && j.detail.asaas_body))) || null;
+        if (corpo && corpo.errors && corpo.errors.length) {
+          var d = corpo.errors.filter(function (e) { return e && e.description; })[0];
+          if (d) return '\nMotivo da Asaas: ' + d.description;
+        }
+      } catch (e) { /* sem detalhe */ }
+      return '';
+    }
+    function iniciarAsaas(ev) {
+      ev.preventDefault();
+      var cpf = soDigitos(val('ck-a-cpf'));
+      erro('ck-erro-asaas', '');
+      if (!cpfValido(cpf)) { erro('ck-erro-asaas', 'Digite um CPF válido para continuar.'); return; }
+      var btn = $('ck-btn-asaas');
+      btn.disabled = true;
+      btn.textContent = 'Abrindo o pagamento...';
+      var corpo = { method: 'criar', nome: estado.nome, email: estado.email, cpf: cpf };
+      if (PLANOS[estado.plano].familia) corpo.plano_tipo = 'familia';
+      sbInvoke('asaas-subscribe', corpo).then(function (res) {
+        var j = res.json || {};
+        if (j.ok && j.active) { sucesso(); return; }
+        if (j.ok && j.invoice_url) {
+          beginCheckout();
+          estado.asaasInvoice = j.invoice_url;
+          if (j.subscription_id) store.set('asaas_subscription_id', j.subscription_id);
+          salvarPendente({});
+          window.open(j.invoice_url, '_blank', 'noopener');
+          mostrarEsperaAsaas();
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Continuar para pagar com cartão';
+          erro('ck-erro-asaas', 'Não foi possível abrir o pagamento com cartão agora. Tente novamente em instantes.' + detalheAsaas(j));
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Continuar para pagar com cartão';
+        erro('ck-erro-asaas', 'Não foi possível abrir o pagamento com cartão agora. Tente novamente em instantes.');
+      });
+    }
+    function mostrarEsperaAsaas() {
+      $('ck-form-asaas').hidden = true;
+      var esp = $('ck-asaas-espera');
+      esp.hidden = false;
+      var re = $('ck-asaas-reabrir');
+      if (estado.asaasInvoice) re.href = estado.asaasInvoice;
+      re.style.display = estado.asaasInvoice ? '' : 'none';
+      var tentativas = 0;
+      aguardar(function () {
+        tentativas += 1;
+        if (tentativas > 30) { pararPolling(); return; }
+        consultarAsaas();
+      }, 4000);
+    }
+    function consultarAsaas() {
+      sbInvoke('asaas-subscribe', { method: 'status' }).then(function (res) {
+        var j = res.json || {};
+        if (j.ok && j.active) sucesso();
+      }).catch(function () { /* tenta na próxima rodada */ });
+    }
+
+    // ---------- Pix do plano anual (Mercado Pago) ----------
+    var deviceMpCarregado = false;
+    function garantirDeviceMp() {
+      if (deviceMpCarregado || typeof window === 'undefined') return;
+      if (window.MP_DEVICE_SESSION_ID) { deviceMpCarregado = true; return; }
+      deviceMpCarregado = true;
+      var s = document.createElement('script');
+      s.src = 'https://www.mercadopago.com/v2/security.js';
+      s.setAttribute('view', 'checkout');
+      s.async = true;
+      document.head.appendChild(s);
+    }
+    function gerarMp() {
+      var btn = $('ck-btn-mp');
+      erro('ck-erro-mp', '');
+      btn.disabled = true;
+      btn.textContent = 'Gerando o Pix...';
+      var corpo = {
+        plan: 'annual',
+        method: 'pix_avulso',
+        payer_email: estado.email,
+        idempotency_key: 'pix-' + Date.now() + '-' + Math.floor(Math.random() * 1e6)
+      };
+      if (typeof window !== 'undefined' && window.MP_DEVICE_SESSION_ID) {
+        corpo.device_id = window.MP_DEVICE_SESSION_ID;
+      }
+      sbInvoke('mp-subscribe', corpo).then(function (res) {
+        var j = res.json || {};
+        if (j.ok && j.payment_id) {
+          beginCheckout();
+          estado.mpPaymentId = String(j.payment_id);
+          if (j.qr_code_base64) {
+            $('ck-mp-qr-img').innerHTML = '<img alt="QR Code do Pix" src="data:image/png;base64,' + j.qr_code_base64 + '">';
+          } else {
+            desenharQr($('ck-mp-qr-img'), j.qr_code || '');
+          }
+          $('ck-mp-emv').textContent = j.qr_code || '';
+          $('ck-mp-qr').hidden = false;
+          btn.hidden = true;
+          salvarPendente({ payment_id: estado.mpPaymentId });
+          aguardar(consultarMp, 4000);
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Gerar o Pix do plano anual';
+          erro('ck-erro-mp', 'Não foi possível gerar o Pix agora. Tente novamente em instantes.');
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Gerar o Pix do plano anual';
+        erro('ck-erro-mp', 'Não foi possível gerar o Pix agora. Tente novamente em instantes.');
+      });
+    }
+    function consultarMp() {
+      if (!estado.mpPaymentId) return;
+      sbInvoke('mp-subscribe', { method: 'pix_status', payment_id: estado.mpPaymentId })
+        .then(function (res) {
+          var j = res.json || {};
+          if (j.ok && j.active) sucesso();
+        })
+        .catch(function () { /* tenta na próxima rodada */ });
+    }
+
+    // ---------- Copiar código Pix ----------
+    function copiar(texto, btn) {
+      function feito() {
+        var original = btn.textContent;
+        btn.textContent = 'Copiado ✓';
+        setTimeout(function () { btn.textContent = original; }, 2500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(feito).catch(function () { /* código visível para copiar à mão */ });
+      }
+    }
+
+    // ---------- Ligações ----------
+    function ligar() {
+      capturarOrigem();
+      lerSessaoSalva();
+      document.querySelectorAll('[data-plano]').forEach(function (botao) {
+        botao.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          abrirCheckout(botao.getAttribute('data-plano'));
+        });
+      });
+      $('ck-form-conta').addEventListener('submit', criarConta);
+      $('ck-met-pixauto').addEventListener('click', function () { selecionarMetodo('pixauto'); });
+      $('ck-met-cartao').addEventListener('click', function () { selecionarMetodo('cartao'); });
+      $('ck-form-woovi').addEventListener('submit', gerarWoovi);
+      $('ck-form-asaas').addEventListener('submit', iniciarAsaas);
+      $('ck-btn-mp').addEventListener('click', gerarMp);
+      $('ck-w-cpf').addEventListener('input', function () { this.value = mascararCpf(this.value); });
+      $('ck-a-cpf').addEventListener('input', function () { this.value = mascararCpf(this.value); });
+      $('ck-w-cep').addEventListener('input', function () {
+        this.value = mascararCep(this.value);
+        if (soDigitos(this.value).length === 8) buscarCep();
+      });
+      $('ck-woovi-copiar').addEventListener('click', function () { if (estado.wooviEmv) copiar(estado.wooviEmv, this); });
+      $('ck-mp-copiar').addEventListener('click', function () { copiar($('ck-mp-emv').textContent, this); });
+      $('ck-woovi-denovo').addEventListener('click', function () {
+        $('ck-woovi-recusado').hidden = true;
+        $('ck-form-woovi').hidden = false;
+        var btn = $('ck-btn-woovi');
+        btn.disabled = false;
+        btn.textContent = 'Gerar o QR da autorização';
+      });
+      $('ck-asaas-verificar').addEventListener('click', function () { mostrarEsperaAsaas(); });
+      retomarPendente();
+    }
+
+    // Retomada: se a pessoa recarregar a página com um pagamento em
+    // andamento (sessão e pendência guardadas), o checkout reabre na
+    // espera da confirmação, sem ela precisar começar do zero.
+    function retomarPendente() {
+      var pend = null;
+      try { pend = JSON.parse(store.get('ia_checkout_pendente') || 'null'); } catch (e) { pend = null; }
+      if (!pend || !estado.sessao) return;
+      estado.plano = PLANOS[pend.plano] ? pend.plano : 'individual';
+      estado.nome = pend.nome || '';
+      estado.email = pend.email || '';
+      estado.contaCriada = true;
+      abrirCheckout(estado.plano);
+      if (pend.metodo === 'cartao') {
+        estado.metodo = 'cartao';
+        selecionarMetodo('cartao');
+        mostrarEsperaAsaas();
+      } else if (pend.metodo === 'pix' && pend.payment_id) {
+        estado.mpPaymentId = String(pend.payment_id);
+        $('ck-btn-mp').hidden = true;
+        $('ck-mp-qr').hidden = false;
+        $('ck-mp-emv').textContent = 'Aguardando a confirmação do Pix gerado. Se você já pagou, a ativação aparece aqui sozinha.';
+        aguardar(consultarMp, 4000);
+      } else if (pend.metodo === 'pixauto' && pend.emv) {
+        estado.wooviEmv = pend.emv;
+        $('ck-woovi-emv').textContent = pend.emv;
+        desenharQr($('ck-woovi-qr-img'), pend.emv);
+        var link = $('ck-woovi-link');
+        if (pend.payment_link) { link.href = pend.payment_link; link.hidden = false; }
+        $('ck-form-woovi').hidden = true;
+        $('ck-woovi-qr').hidden = false;
+        aguardar(consultarWoovi, 5000);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', ligar);
+    } else {
+      ligar();
+    }
   })();
 </script>
 </body>

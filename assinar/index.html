@@ -907,8 +907,15 @@
       Object.keys(params || {}).forEach(function (k) { p[k] = params[k]; });
       gtag('event', nome, p);
     }
-    function fbqEvento(nome, params) {
-      if (typeof fbq === 'function') fbq('track', nome, params || {});
+    function fbqEvento(nome, params, eventID) {
+      if (typeof fbq !== 'function') return;
+      // Com eventID, o fbq recebe o quarto argumento ({ eventID }) que
+      // a Meta usa para deduplicar com o Purchase server-side (API de
+      // Conversões) de mesmo id: "asaas_<id da cobrança>",
+      // "woovi_<globalID da parcela>" ou "mp_pay_<id do pagamento>",
+      // idêntico ao que o webhook de cada meio envia.
+      if (eventID) fbq('track', nome, params || {}, { eventID: eventID });
+      else fbq('track', nome, params || {});
     }
     function beginCheckout() {
       var P = PLANOS[estado.plano];
@@ -1287,7 +1294,17 @@
       // Purchase da Meta no ato da confirmação, como nos checkouts do
       // app. O purchase do GA4 NÃO é disparado aqui: ele sai uma única
       // vez, pela leitura da assinatura (ga-compra do aplicativo).
-      fbqEvento('Purchase', { value: P.valor, currency: 'BRL', content_name: 'Presença Diária' });
+      // O eventID é o mesmo que o webhook do meio de pagamento usa no
+      // Purchase server-side, para a Meta contar a compra uma vez só.
+      var eventID = null;
+      if (estado.metodo === 'cartao' && estado.asaasPaymentId) {
+        eventID = 'asaas_' + estado.asaasPaymentId;
+      } else if (estado.metodo === 'pixauto' && estado.wooviParcelaId) {
+        eventID = 'woovi_' + estado.wooviParcelaId;
+      } else if (estado.metodo === 'pix' && estado.mpPaymentId) {
+        eventID = 'mp_pay_' + estado.mpPaymentId;
+      }
+      fbqEvento('Purchase', { value: P.valor, currency: 'BRL', content_name: 'Presença Diária' }, eventID);
       $('ck-sucesso-email').textContent = estado.email;
       $('ck-sucesso-texto').textContent =
         'Sua Presença Diária (' + P.rotulo + ') está ativa e tudo já está liberado para você. Bom proveito!';
@@ -1420,6 +1437,8 @@
     function consultarWoovi() {
       sbInvoke('woovi-subscribe', { method: 'status' }).then(function (res) {
         var j = res.json || {};
+        // O globalID da parcela paga é o event_id do Purchase.
+        if (j.parcela_global_id) estado.wooviParcelaId = j.parcela_global_id;
         if (j.ok && j.active) { sucesso(); return; }
         if (j.pix_status && /REJECT|RECUS/i.test(j.pix_status)) {
           pararPolling();
@@ -1459,7 +1478,9 @@
           beginCheckout();
           estado.asaasInvoice = j.invoice_url;
           if (j.subscription_id) store.set('asaas_subscription_id', j.subscription_id);
-          salvarPendente({});
+          // O id da cobrança é o event_id do Purchase (deduplicação).
+          if (j.payment_id) estado.asaasPaymentId = String(j.payment_id);
+          salvarPendente(estado.asaasPaymentId ? { asaas_payment_id: estado.asaasPaymentId } : {});
           window.open(j.invoice_url, '_blank', 'noopener');
           mostrarEsperaAsaas();
         } else {
@@ -1637,6 +1658,7 @@
       abrirCheckout(estado.plano);
       if (pend.metodo === 'cartao') {
         estado.metodo = 'cartao';
+        if (pend.asaas_payment_id) estado.asaasPaymentId = String(pend.asaas_payment_id);
         selecionarMetodo('cartao');
         mostrarEsperaAsaas();
       } else if (pend.metodo === 'pix' && pend.payment_id) {
